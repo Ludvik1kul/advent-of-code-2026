@@ -20,28 +20,56 @@ for i in data:
             overview[j] = []
         overview[j].append(curr)
 
-shortest = None
-distance = 99999
 
-for i in overview:
+distances =[]
+for i in ["1","2","3"]:
     que = [(i,0)]
     seen= set()
-    highest = 0
     while que:
         j,dist = que.pop(0)
-        highest = max(highest,dist)
         if j in seen:
             continue
+        if j=="2026":
+            distances.append(dist)
+            break
         seen.add(j)
         for k in overview[j]:
             que.append((k,dist+1))
-    if highest < distance:
-        shortest = i
-        distance = highest
 
-print(overview["1"])
-print(overview["2"])
-print(overview["3"])
+all_options=[]
+bases = [(47,30),(29,59),(56,35)]
+
+
+
+for index, i in enumerate(distances):
+    base = bases[index]
+    budget = i
+    x, y = base
+    potential_places = []
+    for j in range(budget):
+        potential_places.append((x+j,y+budget-j))
+        potential_places.append((x+j,y-budget+j))
+        potential_places.append((x-j,y+budget-j))
+        potential_places.append((x-j, y-budget+j))
+    all_options.append(potential_places)
+
+print(bases)
+print(distances)
+all_options = [list(set(i)) for i in all_options]
+final=[]
+for i in all_options[1]:
+    if i in all_options[0]:
+        final.append(i)
+ans=[]
+for j in final:
+    if j in all_options[2]:
+        ans.append(j)
+print(ans)
+checked= []
+
+#print(overview["1"]) #47,30
+#print(overview["2"])#29,59
+#print(overview["3"])#56,35
 end = time.time()
 print("Time taken: ", end-start)
 
